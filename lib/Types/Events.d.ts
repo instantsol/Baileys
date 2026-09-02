@@ -191,6 +191,10 @@ export type BufferedEventData = {
     groupUpdates: {
         [jid: string]: Partial<GroupMetadata>;
     };
+    /** Kwik: a message exhausted its decrypt retries (MessageRetryManager.markRetryFailed) */
+    'message-retry.failed': {
+        key: WAMessageKey;
+    };
 };
 export type BaileysEvent = keyof BaileysEventMap;
 export interface BaileysEventEmitter {
